@@ -1,0 +1,15 @@
+- key: home
+  title: Home
+  url: /
+- key: games
+  title: Games
+  url: /games/
+- key: tessera
+  title: Tessera
+  url: /tessera/
+- key: about
+  title: About
+  url: /about/
+- key: contact
+  title: Contact
+  url: /contact/

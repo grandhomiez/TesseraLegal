@@ -1,0 +1,10 @@
+{%- comment -%}
+  Studio "DG" mark. Uses the official PNG when /assets/img/dg-logo.png exists,
+  otherwise falls back to the SVG recreation.
+{%- endcomment -%}
+{%- assign dg_png = site.static_files | where: "path", "/assets/img/dg-logo.png" | first -%}
+{%- if dg_png -%}
+<img class="{{ include.class | default: 'dg-mark' }}" src="/assets/img/dg-logo.png" alt="" width="40" height="40">
+{%- else -%}
+<img class="{{ include.class | default: 'dg-mark' }}" src="/assets/img/dg-mark.svg" alt="" width="40" height="40">
+{%- endif -%}

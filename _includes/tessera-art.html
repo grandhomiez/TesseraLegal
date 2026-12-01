@@ -1,0 +1,15 @@
+{%- comment -%}
+  TESSERA key art. Uses /assets/img/tessera-character.png when it exists,
+  otherwise renders an animated CSS voxel scene.
+{%- endcomment -%}
+{%- assign art_png = site.static_files | where: "path", "/assets/img/tessera-character.png" | first -%}
+{%- if art_png -%}
+<img class="tessera-art" src="/assets/img/tessera-character.png" alt="A TESSERA player character" width="1024" height="1024" loading="lazy">
+{%- else -%}
+<div class="voxel-scene" aria-hidden="true">
+  <div class="cube c1"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="cube c2"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="cube c3"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="cube c4"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+{%- endif -%}
