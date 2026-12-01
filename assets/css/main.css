@@ -286,7 +286,7 @@ h3 { font-size: 1.2rem; letter-spacing: -0.01em; }
   background: linear-gradient(180deg, transparent 55%, rgba(4,10,24,0.85));
 }
 .showcase-logo { position: absolute; left: 18px; right: 18px; bottom: 16px; z-index: 2; transform: translateZ(40px); }
-.showcase-logo .tessera-logo { width: 78%; }
+.showcase-logo .tessera-logo { width: 62%; }
 .showcase-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
 .showcase-meta p { font-size: 0.9rem; color: var(--muted); }
 .float { animation: float 7s ease-in-out infinite; }
@@ -301,7 +301,7 @@ h3 { font-size: 1.2rem; letter-spacing: -0.01em; }
 }
 .tessera-wordmark .ss { color: var(--cyan); }
 .tessera-wordmark.sm { font-size: 1.9rem; -webkit-text-stroke-width: 1.5px; text-shadow: 0 3px 0 #05070c; }
-.tessera-logo { height: auto; filter: drop-shadow(0 12px 30px rgba(0,0,0,0.45)); }
+.tessera-logo { width: min(440px, 100%); height: auto; filter: drop-shadow(0 12px 30px rgba(0,0,0,0.45)); }
 
 /* ---------- CSS voxel scene (art fallback) ---------- */
 .voxel-scene { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; perspective: 900px; }

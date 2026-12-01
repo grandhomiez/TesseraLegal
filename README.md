@@ -24,8 +24,8 @@ The site uses these files automatically when they exist, and falls back to built
 | --- | --- | --- |
 | `assets/img/dg-logo.png` | Studio "DG" logo (square) | `assets/img/dg-mark.svg` |
 | `assets/img/tessera-logo.png` | TESSERA logo (transparent, wide) | Styled text wordmark |
-| `assets/img/tessera-character.png` | TESSERA key art (square) | Animated CSS voxel cubes |
-| `assets/img/og-default.png` | Social share preview (1200×630) | No image |
+| `assets/img/tessera-character.jpg` | TESSERA key art (square) | Animated CSS voxel cubes |
+| `assets/img/og-default.jpg` | Social share preview (1200×630) | No image |
 
 ## Adding a page
 

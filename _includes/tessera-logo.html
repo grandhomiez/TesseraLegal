@@ -4,7 +4,7 @@
 {%- endcomment -%}
 {%- assign t_png = site.static_files | where: "path", "/assets/img/tessera-logo.png" | first -%}
 {%- if t_png -%}
-<img class="tessera-logo {{ include.class }}" src="/assets/img/tessera-logo.png" alt="TESSERA" width="1024" height="341">
+<img class="tessera-logo {{ include.class }}" src="/assets/img/tessera-logo.png" alt="TESSERA" width="1000" height="258">
 {%- else -%}
 <span class="tessera-wordmark {{ include.class }}" role="img" aria-label="TESSERA"><span>TE</span><span class="ss">SS</span><span>ERA</span></span>
 {%- endif -%}
