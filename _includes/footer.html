@@ -1,0 +1,46 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="DevGenius Studio home">
+          {% include dg-logo.html %}
+          <span class="brand-word">DevGenius <b>STUDIO</b></span>
+        </a>
+        <p>An independent game studio based in India, building lightweight worlds for every device.</p>
+      </div>
+
+      <div class="footer-col">
+        <h2>Studio</h2>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/games/">Games</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Tessera</h2>
+        <ul>
+          <li><a href="/tessera/">Overview</a></li>
+          <li><a href="/tessera/privacy/">Privacy Policy</a></li>
+          <li><a href="/tessera/terms/">Terms of Service</a></li>
+          <li><a href="/tessera/delete-account/">Account Deletion</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Support</h2>
+        <ul>
+          <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+          <li><button class="link-btn" type="button" data-copy="{{ site.email }}">Copy email</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; {{ site.time | date: "%Y" }} DevGenius Studio. All rights reserved.</span>
+      <a class="to-top" href="#top" data-to-top>Back to top <span aria-hidden="true">&uarr;</span></a>
+    </div>
+  </div>
+</footer>
+<div class="toast" role="status" aria-live="polite" data-toast></div>

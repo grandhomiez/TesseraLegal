@@ -1,0 +1,23 @@
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" data-header>
+  <div class="container nav">
+    <a class="brand" href="/" aria-label="DevGenius Studio home">
+      {% include dg-logo.html %}
+      <span class="brand-word">DevGenius <b>STUDIO</b></span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      <span class="sr-only">Open menu</span>
+      <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+
+    <nav class="nav-panel" id="site-nav" aria-label="Main" data-nav>
+      <ul class="nav-links">
+        {%- for item in site.data.nav %}
+        <li><a class="nav-link{% if page.nav == item.key %} is-active{% endif %}" href="{{ item.url }}"{% if page.nav == item.key %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {%- endfor %}
+      </ul>
+      <a class="btn btn-primary btn-sm nav-cta" href="mailto:{{ site.email }}">Get support</a>
+    </nav>
+  </div>
+</header>

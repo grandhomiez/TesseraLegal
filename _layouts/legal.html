@@ -1,0 +1,50 @@
+---
+layout: default
+---
+<div class="read-progress" aria-hidden="true"><span data-progress></span></div>
+
+<section class="page-hero legal-hero">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb" data-reveal>
+      <a href="/">Home</a><span aria-hidden="true">/</span>
+      <a href="/tessera/">Tessera</a><span aria-hidden="true">/</span>
+      <span aria-current="page">{{ page.title | remove: " - Tessera" | escape }}</span>
+    </nav>
+    <h1 data-reveal>{{ page.heading | default: page.title }}</h1>
+    <ul class="meta-chips" data-reveal>
+      <li><span>App</span> Tessera</li>
+      <li><span>Developer</span> DevGenius Studio{% if page.developer_note %} ({{ page.developer_note }}){% endif %}</li>
+      {%- if page.effective %}
+      <li><span>Effective</span> {{ page.effective }}</li>
+      {%- endif %}
+    </ul>
+  </div>
+</section>
+
+<section class="section legal-section">
+  <div class="container legal-wrap">
+    <aside class="toc glass" aria-label="On this page" data-toc hidden>
+      <p class="toc-title">On this page</p>
+      <ol data-toc-list></ol>
+    </aside>
+
+    <article class="legal-doc glass" data-legal>
+      {{ content }}
+    </article>
+  </div>
+
+  <div class="container">
+    <div class="legal-links" data-reveal>
+      {%- unless page.url contains "/privacy/" %}
+      <a class="glass link-card spot" href="/tessera/privacy/"><span>Privacy Policy</span><span aria-hidden="true">&rarr;</span></a>
+      {%- endunless %}
+      {%- unless page.url contains "/terms/" %}
+      <a class="glass link-card spot" href="/tessera/terms/"><span>Terms of Service</span><span aria-hidden="true">&rarr;</span></a>
+      {%- endunless %}
+      {%- unless page.url contains "/delete-account/" %}
+      <a class="glass link-card spot" href="/tessera/delete-account/"><span>Account Deletion</span><span aria-hidden="true">&rarr;</span></a>
+      {%- endunless %}
+      <a class="glass link-card spot" href="mailto:{{ site.email }}"><span>Email support</span><span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>

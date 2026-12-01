@@ -1,305 +1,147 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevGenius Studio</title>
-    <meta name="description" content="DevGenius Studio — Independent game studio developing TESSERA.">
-    <style>
-        :root {
-            --bg: #080c14;
-            --surface: rgba(255, 255, 255, 0.04);
-            --surface-hover: rgba(255, 255, 255, 0.07);
-            --border: rgba(255, 255, 255, 0.09);
-            --text: #eef2f7;
-            --muted: #8b98ab;
-            --accent: #00f0ff;
-            --accent-dim: rgba(0, 240, 255, 0.12);
-        }
+---
+nav: home
+description: DevGenius Studio is an independent game studio from India building optimised engines, stylized 3D worlds and multiplayer games, including TESSERA.
+---
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="chip" data-reveal><span class="dot"></span> Independent game studio</span>
+      <h1 data-reveal style="--d:.08s">Building lightweight worlds for <span class="grad">every device.</span></h1>
+      <p class="lead" data-reveal style="--d:.16s">
+        DevGenius Studio is an independent game development studio focused on optimised engines,
+        stylized 3D worlds, and fun multiplayer experiences.
+      </p>
+      <div class="btn-row" data-reveal style="--d:.24s">
+        <a class="btn btn-primary" href="/tessera/">Discover TESSERA <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost" href="/about/">About the studio</a>
+      </div>
+      <div class="hero-stats" data-reveal style="--d:.32s">
+        <div><strong>India</strong><span>Home base</span></div>
+        <div><strong>Android</strong><span>First platform</span></div>
+        <div><strong>4 modes</strong><span>In TESSERA</span></div>
+      </div>
+    </div>
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg);
-            background-image:
-                radial-gradient(circle at 20% 0%, rgba(0, 240, 255, 0.09), transparent 40%),
-                radial-gradient(circle at 85% 30%, rgba(56, 114, 255, 0.07), transparent 45%);
-            color: var(--text);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 860px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        /* Header */
-        header {
-            padding: 28px 0;
-            border-bottom: 1px solid var(--border);
-            backdrop-filter: blur(10px);
-        }
-
-        .nav {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-        }
-
-        .brand {
-            font-size: 1rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--text);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .brand-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--accent);
-            box-shadow: 0 0 10px var(--accent);
-        }
-
-        .nav-link {
-            font-size: 0.9rem;
-            color: var(--muted);
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        .nav-link:hover {
-            color: var(--accent);
-        }
-
-        /* Main */
-        main {
-            flex: 1;
-            padding: 72px 0 64px;
-        }
-
-        .hero {
-            margin-bottom: 56px;
-        }
-
-        .eyebrow {
-            font-size: 0.8rem;
-            font-weight: 600;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 14px;
-        }
-
-        h1 {
-            font-size: clamp(2rem, 5vw, 3rem);
-            font-weight: 700;
-            letter-spacing: -0.025em;
-            line-height: 1.15;
-            margin-bottom: 18px;
-        }
-
-        .lead {
-            font-size: 1.05rem;
-            color: var(--muted);
-            max-width: 580px;
-        }
-
-        /* Game Card */
-        .section-label {
-            font-size: 0.78rem;
-            font-weight: 600;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--muted);
-            margin-bottom: 16px;
-        }
-
-        .card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 32px;
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            transition: border-color 0.2s ease, background 0.2s ease;
-        }
-
-        .card:hover {
-            border-color: rgba(0, 240, 255, 0.28);
-            background: var(--surface-hover);
-        }
-
-        .card-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 14px;
-        }
-
-        .game-title {
-            font-size: 1.65rem;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-        }
-
-        .badge {
-            font-size: 0.72rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--accent);
-            background: var(--accent-dim);
-            border: 1px solid rgba(0, 240, 255, 0.25);
-            padding: 5px 12px;
-            border-radius: 999px;
-        }
-
-        .game-desc {
-            color: var(--muted);
-            font-size: 0.98rem;
-            margin-bottom: 24px;
-            max-width: 640px;
-        }
-
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 26px;
-        }
-
-        .tag {
-            font-size: 0.8rem;
-            color: var(--text);
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border);
-            padding: 4px 10px;
-            border-radius: 6px;
-        }
-
-        .card-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            padding-top: 18px;
-            border-top: 1px solid var(--border);
-        }
-
-        .card-links a {
-            font-size: 0.88rem;
-            color: var(--muted);
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        .card-links a:hover {
-            color: var(--accent);
-        }
-
-        /* Footer */
-        footer {
-            border-top: 1px solid var(--border);
-            padding: 28px 0;
-            font-size: 0.85rem;
-            color: var(--muted);
-        }
-
-        .footer-inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .footer-inner a {
-            color: var(--muted);
-            text-decoration: none;
-        }
-
-        .footer-inner a:hover {
-            color: var(--text);
-        }
-
-        @media (max-width: 600px) {
-            main { padding: 48px 0; }
-            .card { padding: 24px 20px; }
-        }
-    </style>
-</head>
-<body>
-
-    <header>
-        <div class="container nav">
-            <a href="/" class="brand">
-                <span class="brand-dot"></span>
-                DevGenius Studio
-            </a>
-            <a href="mailto:support@devgenius.studio" class="nav-link">support@devgenius.studio</a>
+    <div class="showcase" data-tilt data-reveal style="--d:.2s">
+      <div class="float">
+        <div class="glass showcase-card spot">
+          <div class="showcase-media">
+            {% include tessera-art.html %}
+            <div class="showcase-logo">{% include tessera-logo.html class="sm" %}</div>
+          </div>
+          <div class="showcase-meta">
+            <p>3D voxel sandbox &amp; competitive multiplayer</p>
+            <span class="chip cyan"><span class="dot"></span> In development</span>
+          </div>
         </div>
-    </header>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <main>
-        <div class="container">
-            <section class="hero">
-                <div class="eyebrow">Independent Game Studio</div>
-                <h1>Building original, lightweight worlds for every device.</h1>
-                <p class="lead">
-                    DevGenius Studio is an independent game development studio focused on developing optimised engines, stylized 3D worlds, and fun multiplayer experiences.
-                </p>
-            </section>
-
-            <section>
-                <div class="section-label">Flagship Title</div>
-                <div class="card">
-                    <div class="card-header">
-                        <h2 class="game-title">TESSERA</h2>
-                        <span class="badge">In Development</span>
-                    </div>
-                    <p class="game-desc">
-                        A 3D voxel sandbox and competitive multiplayer game. Explore, build, and survive—or drop straight into fast-paced Battle Royale, Clash Squad, and Lone Wolf matches.
-                    </p>
-                    <div class="tags">
-                        <span class="tag">Android</span>
-                        <span class="tag">Sandbox</span>
-                        <span class="tag">Battle Royale</span>
-                        <span class="tag">Multiplayer</span>
-                    </div>
-                    <div class="card-links">
-                        <a href="/tessera/privacy">Privacy Policy &rarr;</a>
-                        <a href="/tessera/delete-account">Account Deletion &rarr;</a>
-                    </div>
-                </div>
-            </section>
+<section class="section">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="chip">What we do</span>
+      <h2>Small studio. Big worlds.</h2>
+      <p>We build our own tech so our games look great and run smoothly, even on modest phones.</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="glass card spot lift" data-reveal>
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
         </div>
-    </main>
-
-    <footer>
-        <div class="container footer-inner">
-            <span>&copy; 2026 DevGenius Studio. All rights reserved.</span>
-            <a href="mailto:support@devgenius.studio">Contact Support</a>
+        <h3>Optimised engines</h3>
+        <p>Rendering and networking tuned for performance, so games stay smooth across a wide range of devices.</p>
+      </article>
+      <article class="glass card spot lift" data-reveal style="--d:.08s">
+        <div class="icon cyan" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>
         </div>
-    </footer>
+        <h3>Stylized 3D worlds</h3>
+        <p>Bold voxel art with a clean, readable style that you can explore, build in, and make your own.</p>
+      </article>
+      <article class="glass card spot lift" data-reveal style="--d:.16s">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/></svg>
+        </div>
+        <h3>Multiplayer at heart</h3>
+        <p>Fast matches, friends, and ranks. Our games are made to be played together.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-</body>
-</html>
+<section class="section">
+  <div class="container">
+    <div class="glass feature-band spot" data-reveal>
+      <div>
+        <span class="chip cyan"><span class="dot"></span> Flagship title</span>
+        <div style="margin-top:22px">{% include tessera-logo.html %}</div>
+        <p class="lead" style="margin-top:20px">
+          A 3D voxel sandbox and competitive multiplayer game. Explore, build, and survive, or drop
+          straight into fast-paced Battle Royale, Clash Squad, and Lone Wolf matches.
+        </p>
+        <div class="tags">
+          <span class="tag">Android</span>
+          <span class="tag">Sandbox</span>
+          <span class="tag">Battle Royale</span>
+          <span class="tag">Clash Squad</span>
+          <span class="tag">Lone Wolf</span>
+          <span class="tag">Free to play</span>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/tessera/">Explore TESSERA <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-ghost" href="/games/">All games</a>
+        </div>
+      </div>
+      <ul class="check-list">
+        <li><span><strong>Guest Mode</strong>: jump in offline on your device, no account needed.</span></li>
+        <li><span><strong>Google Sign-In</strong>: keep your profile, rank, and inventory in the cloud.</span></li>
+        <li><span><strong>Friends &amp; messaging</strong>: squad up and chat with your friends in-game.</span></li>
+        <li><span><strong>Fair play</strong>: anti-cheat rules and server-side protection keep matches fair.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head center" data-reveal>
+      <span class="chip">Player first</span>
+      <h2>Respect for your privacy, built in.</h2>
+      <p>TESSERA collects only what it needs to run online play. Read the full details in our <a class="inline" href="/tessera/privacy/" style="color:#9fd1ff">Privacy Policy</a>.</p>
+    </div>
+    <div class="grid grid-4">
+      <div class="glass card spot" data-reveal>
+        <h3 style="margin-top:0">No ad SDKs</h3>
+        <p>TESSERA ships without third-party advertising SDKs.</p>
+      </div>
+      <div class="glass card spot" data-reveal style="--d:.06s">
+        <h3 style="margin-top:0">No tracking analytics</h3>
+        <p>No third-party analytics SDKs are embedded in the game.</p>
+      </div>
+      <div class="glass card spot" data-reveal style="--d:.12s">
+        <h3 style="margin-top:0">Never sold</h3>
+        <p>We don't sell your data or use it for targeted ads.</p>
+      </div>
+      <div class="glass card spot" data-reveal style="--d:.18s">
+        <h3 style="margin-top:0">Delete anytime</h3>
+        <p>Request <a class="inline" href="/tessera/delete-account/">account deletion</a> whenever you like.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="glass cta" data-reveal>
+      <h2>Questions, feedback, or a bug to report?</h2>
+      <p>We'd love to hear from you. Reach the team at {{ site.email }}.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/contact/">Contact us <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <button class="btn btn-ghost" type="button" data-copy="{{ site.email }}"><span data-copy-label>Copy email</span></button>
+      </div>
+    </div>
+  </div>
+</section>
