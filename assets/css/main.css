@@ -46,7 +46,6 @@ body {
   flex-direction: column;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 main { flex: 1; outline: none; }
 img, svg { display: block; max-width: 100%; }
@@ -83,30 +82,38 @@ ul[class], ol[class], .footer-col ul, .toc ol { list-style: none; }
     radial-gradient(1200px 600px at 50% -10%, rgba(33, 150, 243, 0.18), transparent 60%),
     linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
 }
+/* Glows are soft radial gradients (no blur filter: blur on large animated
+   layers is re-rasterised every frame and was the main cause of jank).
+   They only move with translate, which the GPU compositor handles alone. */
 .blob {
-  position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.55;
-  will-change: transform;
+  position: absolute; border-radius: 50%;
+  will-change: transform; backface-visibility: hidden;
 }
-.b1 { width: 520px; height: 520px; left: -140px; top: -120px; background: #1e88e5; animation: drift1 22s ease-in-out infinite alternate; }
-.b2 { width: 460px; height: 460px; right: -160px; top: 22%; background: #22e4ff; opacity: 0.22; animation: drift2 26s ease-in-out infinite alternate; }
-.b3 { width: 600px; height: 600px; left: 30%; bottom: -320px; background: #3d5afe; opacity: 0.3; animation: drift3 30s ease-in-out infinite alternate; }
-@keyframes drift1 { to { transform: translate(120px, 80px) scale(1.1); } }
-@keyframes drift2 { to { transform: translate(-100px, 120px) scale(0.9); } }
-@keyframes drift3 { to { transform: translate(-140px, -60px) scale(1.15); } }
+.b1 { width: 900px; height: 900px; left: -380px; top: -360px; background: radial-gradient(closest-side, rgba(30,136,229,0.75), rgba(30,136,229,0.25) 50%, transparent); animation: drift1 22s ease-in-out infinite alternate; }
+.b2 { width: 800px; height: 800px; right: -400px; top: 12%; background: radial-gradient(closest-side, rgba(34,228,255,0.2), rgba(34,228,255,0.06) 55%, transparent); animation: drift2 26s ease-in-out infinite alternate; }
+.b3 { width: 1000px; height: 1000px; left: 18%; bottom: -560px; background: radial-gradient(closest-side, rgba(61,90,254,0.32), rgba(61,90,254,0.1) 55%, transparent); animation: drift3 30s ease-in-out infinite alternate; }
+@keyframes drift1 { to { transform: translate3d(120px, 80px, 0); } }
+@keyframes drift2 { to { transform: translate3d(-100px, 120px, 0); } }
+@keyframes drift3 { to { transform: translate3d(-140px, -60px, 0); } }
 
 .grid-floor {
   position: absolute; left: -50%; right: -50%; bottom: -10%; height: 60%;
-  background-image:
-    linear-gradient(rgba(74, 174, 255, 0.14) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(74, 174, 255, 0.14) 1px, transparent 1px);
-  background-size: 56px 56px;
+  overflow: hidden;
   transform: perspective(600px) rotateX(62deg);
   transform-origin: bottom;
   -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.9), transparent 75%);
           mask-image: linear-gradient(to top, rgba(0,0,0,0.9), transparent 75%);
-  animation: floor 18s linear infinite;
 }
-@keyframes floor { to { background-position: 0 56px, 0 0; } }
+.grid-floor::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -56px; bottom: 0;
+  background-image:
+    linear-gradient(rgba(74, 174, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74, 174, 255, 0.14) 1px, transparent 1px);
+  background-size: 56px 56px;
+  will-change: transform;
+  animation: floor 6s linear infinite;
+}
+@keyframes floor { to { transform: translate3d(0, 56px, 0); } }
 
 /* ---------- Glass primitive ---------- */
 .glass {
@@ -118,6 +125,7 @@ ul[class], ol[class], .footer-col ul, .toc ol { list-style: none; }
           backdrop-filter: blur(18px) saturate(140%);
   box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,0.08);
 }
+
 /* Cursor spotlight (JS sets --mx/--my) */
 .spot { overflow: hidden; isolation: isolate; transition: border-color 0.3s var(--ease), transform 0.35s var(--ease), background 0.3s; }
 .spot::before {
@@ -527,4 +535,22 @@ h3 { font-size: 1.2rem; letter-spacing: -0.01em; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass { background: rgba(14, 28, 58, 0.92); }
   .site-header.is-scrolled { background: rgba(6, 14, 32, 0.96); }
+}
+
+/* ---------- Mobile performance overrides (keep last) ---------- */
+/* Phones & tablets: backdrop blur on many cards is costly on mobile GPUs and
+   barely visible over the smooth background, so use a tinted fill instead.
+   The header keeps a solid tint. Moving grid is desktop-only. */
+@media (max-width: 1024px), (hover: none) {
+  .glass, .btn-ghost, .toast {
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  .glass { background: linear-gradient(160deg, rgba(34, 56, 98, 0.55), rgba(14, 26, 54, 0.6)); }
+  .site-header.is-scrolled, .nav-open .site-header {
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    background: rgba(6, 14, 32, 0.94);
+  }
+  .nav-panel { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(8, 18, 40, 0.97); }
+  .grid-floor::before { animation: none; }
+  .float { animation: none; }
 }
