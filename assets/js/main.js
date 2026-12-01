@@ -15,15 +15,23 @@
   var header = $("[data-header]");
   var progress = $("[data-progress]");
   var ticking = false;
+  var scrolled = null;
+  var maxScroll = 0;
+  function measure() { maxScroll = document.documentElement.scrollHeight - window.innerHeight; }
 
   function onScroll() {
     var y = window.scrollY || window.pageYOffset;
-    if (header) header.classList.toggle("is-scrolled", y > 8);
+    var isScrolled = y > 8;
+    if (header && isScrolled !== scrolled) { header.classList.toggle("is-scrolled", isScrolled); scrolled = isScrolled; }
     if (progress) {
-      var max = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.transform = "scaleX(" + (max > 0 ? Math.min(y / max, 1) : 0) + ")";
+      progress.style.transform = "scaleX(" + (maxScroll > 0 ? Math.min(y / maxScroll, 1) : 0) + ")";
     }
     ticking = false;
+  }
+  if (progress) {
+    measure();
+    window.addEventListener("resize", measure, { passive: true });
+    window.addEventListener("load", measure);
   }
   window.addEventListener("scroll", function () {
     if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
